@@ -81,7 +81,7 @@ flowchart LR
 
 ## What it doesn't do yet
 
-- **Stage 1 only.** Stages 2 to 4, including the browser dashboard, were not started. There is no user interface yet.
+- **Stage 1 only.** We gave the band stage 2, with its dashboard, in a second room and a 15-minute limit. It did not finish, and the conductor refused to freeze it, so it is not here. There is no user interface yet.
 - **The daily plan is the specification's starting policy.** The rival wrote an alternative, but its effect was never measured, so it did not ship.
 - **The contest has not yet caught a disagreement.** It confirmed the logic in this stage. The bug came from the referee's load attack.
 - **The run was short and interrupted.** The laptop slept for about 27 of its 62 minutes. [FACTORY.md](FACTORY.md) has the details.

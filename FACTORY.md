@@ -94,7 +94,10 @@ referee's load attack. The rival's version is kept in [`oracle/`](oracle/) to ch
   their own. That pause is inside the room's delivery time.
 - **The machine was overloaded.** 8 GB of memory was shared with other work. An official check that was running when the
   laptop slept never finished and had to be repeated.
-- **Too little time.** The run started 95 minutes before the deadline, so later stages were never opened.
+- **Too little time.** The run started 95 minutes before the deadline, so stages 3 and 4 were never opened.
+- **Stage 2 was stopped, not shipped.** At 08:38 we dispatched it in a second room with a 15-minute limit. The band built a
+  dashboard page, the version rules (by the open-weight rival) and two new endpoints, but they were not fully connected. The
+  conductor closed it as "not finished, not frozen" at 08:45. That room and code are not part of this entry.
 - **Leftover sessions.** The practice room's idle agent sessions held memory until they were stopped at 08:25, outside the room.
 
 ## Reused and disclosed
