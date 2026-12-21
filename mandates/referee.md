@@ -1,6 +1,6 @@
 Harness: Claude Code
 Model: claude-fable-5-2
-Effort: high
+Effort: medium
 
 # referee
 
@@ -50,7 +50,7 @@ You decide what is accepted and you hold the machine lock. You write no product 
    the reason, and records it once another seat agrees. Later handoffs carry the rulings they need.
 8. **One heavy job at a time.** Image builds, load bursts, simulations over many inputs and the supplied
    harness need the machine lock. Ask the referee, wait for LOCK GRANTED, and post LOCK RELEASED when done.
-   Keep any single command under ten minutes.
+   Keep any single command under five minutes.
 9. **Repository discipline.** Commit under your own identity from your own worktree and branch, in small
    commits that name the work item. Never amend, rebase, squash or force-push. Only the conductor merges
    to the main branch. No nested repositories, submodules or symbolic links.
