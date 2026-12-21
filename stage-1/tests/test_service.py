@@ -144,6 +144,24 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(self.post("/releases", body, "feed", key="K2"), ref)
         self.assertEqual(self.s.call("GET", "/summary", token="ops")[1]["day"], 9)
 
+    def test_fifty_requests_in_flight_all_answered(self):
+        # §2: "Concurrent requests | up to 50 in flight" (catch 001: listen backlog)
+        import threading
+        out = []
+
+        def one(i):
+            try:
+                out.append(self.s.call("POST", "/releases", {"package": "b", "version": "1.0.%d" % i, "day": 0},
+                                       "feed", "burst%d" % i)[0])
+            except OSError as e:
+                out.append(repr(e))
+        th = [threading.Thread(target=one, args=(i,)) for i in range(50)]
+        for t in th:
+            t.start()
+        for t in th:
+            t.join()
+        self.assertEqual(out, [201] * 50)
+
     def test_tokens(self):
         st, b = self.post("/tokens", {"team_id": "t1", "token": "new-1", "day": 1}, "ops")
         self.assertEqual((st, b), (200, {"token": {"team_id": "t1", "day": 1}}))

@@ -265,6 +265,11 @@ def replay(entries):
             run_recorded(e["caller"], e["name"], e["params"], e["path"], e["key"], e["body"])
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    request_queue_size = 1024  # §2: up to 50 in flight; default backlog 5 drops SYNs
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -277,6 +282,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             with LOCK:
                 status, body = handle(method, self.path, self.headers, raw)
+                durable_at = JOURNAL.written
+            # every response waits until the state it reflects is on disk (§2)
+            JOURNAL.wait_durable(durable_at)
         except Exception as e:  # never leave a request without an answer
             sys.stderr.write("internal error: %r\n" % (e,))
             status, body = 500, error_body("internal", "internal error")
@@ -317,8 +325,7 @@ def main():
     # compact: one snapshot entry, so the next start is fast
     JOURNAL.restart({"t": "import", "state": STATE.to_doc()})
     port = int(os.environ.get("PORT", "8080"))
-    server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
-    server.daemon_threads = True
+    server = Server(("0.0.0.0", port), Handler)
     server.serve_forever()
 
 
