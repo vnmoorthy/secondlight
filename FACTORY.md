@@ -77,6 +77,10 @@ the queue and moved the disk flush outside the lock. The referee then ran the **
 command is [`catches/001_burst_50_over_1s.py`](catches/001_burst_50_over_1s.py). Part of the 9.29 s may be due to load on
 the laptop, which was heavy during the run, so read the pair as fail and pass rather than as an exact speed-up.
 
+The agents never got a finished run of the official harness: the laptop slept during their only attempt, and
+[`factory/run-report.md`](factory/run-report.md) says so. After they stopped, we ran it on a clean clone in isolated mode, and
+it reported `claimed stage: 1` ([report](docs/evidence/stage-1-harness.json)).
+
 ## What the contest showed
 
 The contested part of stage 1 was the calculation of versions, exposures and daily plans. The builder (Claude) and the rival

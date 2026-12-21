@@ -39,6 +39,11 @@ REL=[(W,"http-core","1.4.0"),(W,"http-core","1.4.2"),(W,"http-core","1.5.0"),(H,
 v0,v1=REL[3][2],REL[4][2]
 RUN={"checkout-eu":[(W,"http-core","1.4.0"),(H,"pay-sdk",v0)],"checkout-us":[(W,"http-core","1.4.0"),(H,"pay-sdk",v0)],"ledger":[(H,"pay-sdk",v0)],"storefront":[(W,"http-core","1.4.0"),(P,"imagekit","3.0.0")],"search":[(W,"http-core","1.4.0")],"warehouse":[(P,"imagekit","3.0.0")]}
 def scan(dep,day): must(call("POST",f"/deployments/{dep}/scans",{"day":day,"packages":[{**eco(e),"package":p,"version":v} for e,p,v in RUN[dep]]},SCAN))
+for _ in range(60):   # the container may still be starting
+    try:
+        if call("GET","/health")[0]==200: break
+    except OSError: time.sleep(.5)
+else: sys.exit(f"No service answers at {A.url}. Start the container first.")
 print(f"{B}Exposure{X}: which of our systems are at risk today, and what do we patch first?")
 step("1. A company with six systems","Three teams. Each system has a criticality from 1 to 5 and days when it may be changed.")
 must(call("POST","/_test/reset",{"teams":[{"team_id":t,"token":"demo-"+t} for t in("payments","web","data")],"deployments":[{"deployment_id":d,"team_id":t,"criticality":c,"windows":w} for d,t,c,w in FLEET],"feed_token":FEED,"scanner_token":SCAN,"ops_token":OPS}))

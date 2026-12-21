@@ -13,12 +13,12 @@ specification settles every difference. The better version ships. **The other be
 
 ## What came out
 
-The Exposure service, stage 1 of 4: it tracks which software an organization runs, which published advisories it is exposed
-to, and what to upgrade each day.
+Secondlight is the factory. **Exposure** is the service it built, stage 1 of 4: it tracks which software an organization runs, which published advisories it is exposed
+to, and what to upgrade each day. BAND is the shared room where the agents work, and the harness is the event's test runner.
 
 | Evidence | Result |
 |---|---|
-| Official harness, isolated mode, clean clone | `claimed stage: 1` on the shipped checks, a small part of the full suite |
+| Official harness, isolated mode, clean clone. We ran it after the agents stopped, because it never finished during their run ([report](docs/evidence/stage-1-harness.json)) | `claimed stage: 1` on the shipped checks, a small part of the full suite |
 | Builder (Claude) against rival (GLM-5.3) and the referee's reference | no disagreement on 20,000 generated cases per group |
 | Referee's acceptance cases on the final service commit | all passed, including restart after a kill |
 | Bug caught before release | 50 requests at once took up to 9.29 s against a 1 s limit; 0.110 s after the fix |
@@ -37,11 +37,11 @@ docker run -d --name secondlight -p 8080:8080 -e PORT=8080 secondlight
 python3 demo/demo.py --plain --container secondlight
 ```
 
-The demo walks through a company with six systems. Three advisories arrive, attackers start using one, and the service picks
+The `--plain` flag is for `stage-1`, which has no dashboard. The demo walks through a company with six systems. Three advisories arrive, attackers start using one, and the service picks
 three upgrades that take the risk from 12,150 to 1,650. It then repeats a request, checks access between teams, and kills the
 container to show that nothing is lost.
 
-Run the bug the factory caught again: `BASE_URL=http://localhost:8080 python3 catches/001_burst_50_over_1s.py`
+Repeat the check that the first build failed. The shipped build should pass: `BASE_URL=http://localhost:8080 python3 catches/001_burst_50_over_1s.py`
 
 ## How it works
 
