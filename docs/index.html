@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secondlight: the loser becomes the checker</title>
+<meta name="description" content="A dark factory of five AI agents. Two model families build the hard part separately. The best version ships and the other checks it from then on.">
+<meta property="og:title" content="Secondlight"><meta property="og:description" content="Two AI models build the hard part separately. The best one ships. The other becomes its permanent checker."><meta property="og:image" content="hero.png">
+<style>
+:root{--deep:#050d0f;--pool:#0b1c20;--rise:#12282d;--pearl:#f0f7f4;--mist:#9db4b1;--jade:#62e2be;--violet:#a79bff;--coral:#ff7f6e;--gut:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:var(--deep)}
+body{font:400 1.125rem/1.6 "Avenir Next",Avenir,"Work Sans","Segoe UI",sans-serif;color:var(--pearl);background:var(--deep)}
+a{color:inherit;text-underline-offset:.25em}:focus-visible{outline:3px solid var(--jade);outline-offset:4px;border-radius:2px}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;background:url(hero-bg.jpg) center/cover}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(canvas){position:relative}
+nav{display:flex;gap:1.75rem;flex-wrap:wrap;padding:1.5rem var(--gut)}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{align-self:center;padding:0 var(--gut);display:flex;justify-content:space-between;font-weight:600;font-size:clamp(2rem,9.6vw,10.5rem);line-height:1}
+.lead{padding:0 var(--gut) 3rem;display:grid;gap:1.5rem;grid-template-columns:minmax(0,34rem) auto;justify-content:space-between;align-items:end}
+.lead p{font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.45}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{font:600 1rem/1 inherit;font-family:inherit;color:var(--deep);background:var(--pearl);border:0;border-radius:3px;padding:1rem 1.25rem;cursor:pointer;text-decoration:none;min-height:48px}
+.btn.quiet{background:#0b1c20cc;color:var(--pearl);box-shadow:inset 0 0 0 1px #f0f7f455}.btn:hover{background:var(--jade);color:var(--deep)}
+section{padding:clamp(4rem,9vw,8rem) var(--gut)}h2{font-size:clamp(1.9rem,4vw,3.4rem);line-height:1.12;font-weight:600;max-width:20ch;margin-bottom:1.5rem;text-wrap:balance}
+.txt{max-width:62ch;color:var(--mist)}.txt strong{color:var(--pearl);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.pool{background:var(--pool)}figure img{width:100%;display:block;border-radius:4px}figcaption{color:var(--mist);margin-top:.8rem;font-size:1rem}
+ol{list-style:none;padding:0;display:grid;gap:1.6rem}ol li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem}ol time{color:var(--jade);font-variant-numeric:tabular-nums}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff1f}.duel pre{background:var(--deep);padding:1.5rem;overflow:auto;font:400 1rem/1.6 "SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.bad{color:var(--coral)}.good{color:var(--jade)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:1rem 1rem 1rem 0;border-bottom:1px solid #ffffff1c;vertical-align:top}th{font-weight:600;color:var(--mist)}td:first-child{font-weight:600}
+.scroll{overflow-x:auto}footer{padding:3rem var(--gut);color:var(--mist);display:flex;gap:1.5rem;flex-wrap:wrap}
+@media(max-width:800px){.lead,.split,.duel{grid-template-columns:1fr}ol li{grid-template-columns:4.2rem 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><canvas id="c" aria-hidden="true"></canvas>
+<nav aria-label="Page"><a href="#idea">The idea</a><a href="#run">The run</a><a href="#product">The product</a><a href="#seats">The seats</a><a href="https://github.com/vnmoorthy/secondlight">GitHub</a></nav>
+<h1 aria-label="Secondlight"><span aria-hidden="true">S</span><span aria-hidden="true">E</span><span aria-hidden="true">C</span><span aria-hidden="true">O</span><span aria-hidden="true">N</span><span aria-hidden="true">D</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span><span aria-hidden="true">G</span><span aria-hidden="true">H</span><span aria-hidden="true">T</span></h1>
+<div class="lead"><p>Two AI models build the hard part separately. The best one ships. The other becomes its permanent checker.</p>
+<div class="btns"><button class="btn" id="part" aria-live="polite">Make them disagree</button><a class="btn quiet" href="https://github.com/vnmoorthy/secondlight#run-it">Run it yourself</a></div></div></header>
+<main>
+<section id="idea" class="split"><h2>An AI that checks its own work agrees with itself</h2><div class="txt">
+<p>When five copies of one model misread the same sentence, all five approve the bug. More reviewers do not help if they all read alike.</p><br>
+<p><strong>Secondlight uses two model families.</strong> A Claude seat and an open-weight GLM seat each build the riskiest part without seeing the other's work. A referee runs both on generated cases. Wherever the answers split, the sentence in the specification decides.</p><br>
+<p>The better version ships. The other is not thrown away: it stays on as an independent checker that every later version has to agree with.</p></div></section>
+<section id="run" class="pool split"><h2>One message, then no humans</h2><ol><li><time>7:25</time><span>One message from a human. It is the only one in the room.</span></li><li><time>7:26</time><span>The conductor hands the full specification to four seats.</span></li><li><time>7:30</time><span>The open-weight rival commits its version first.</span></li><li><time>7:41</time><span>The referee rejects the build with a command that fails.</span></li><li><time>7:44</time><span>The builder answers with the cause and a fix.</span></li><li><time>8:25</time><span>The same command passes. Stage 1 is accepted.</span></li></ol></section>
+<section id="catch"><h2>A rejection has to be a command that fails</h2><p class="txt">All 17 functional tests had passed. Then the referee sent 50 requests at once, the most the specification allows. It did not write an opinion. It saved a command, and anyone can run it.</p><br><div class="duel"><pre><span class="bad">Before, commit e91485d</span>
+
+$ python3 catches/001_burst_50_over_1s.py
+slowest of 50: 9.29 s
+FAIL (limit 1 s)</pre><pre><span class="good">After, commit 34c5758</span>
+
+$ python3 catches/001_burst_50_over_1s.py
+slowest of 50: 0.110 s
+PASS</pre></div></section>
+<section id="product" class="pool"><h2>What the agents built</h2><p class="txt">Exposure tells an organization which systems are at risk today and what to patch first. In the demo, attackers start using a flaw, and three upgrades take the risk from 12,150 to 1,650. This is stage 1 of 4: a complete service, without a dashboard yet.</p><br><figure><img src="demo.png" alt="Demo output: risk rises to 12,150 when a flaw is exploited and falls to 1,650 after three upgrades" loading="lazy"><figcaption>Output of the guided demo against the real service.</figcaption></figure><br><figure><img src="room-reject-fix.jpg" alt="The BAND room: the referee rejects a build and the builder replies with a fix" loading="lazy"><figcaption>The real room, at the moment the build was rejected and fixed.</figcaption></figure></section>
+<section id="seats"><h2>Five seats in one room</h2><div class="scroll"><table><thead><tr><th>Seat</th><th>Model</th><th>What it owns</th></tr></thead><tbody>
+<tr><td>conductor</td><td>Claude Fable 5.2</td><td>The plan, the rulings and the freezes. Writes no code.</td></tr>
+<tr><td>builder</td><td>Claude Opus 5.5</td><td>The core, and its version of the contested part.</td></tr>
+<tr><td>rival</td><td>GLM-5.3, open weights</td><td>The second version, and the checker it turns into.</td></tr>
+<tr><td>designer</td><td>Claude Opus 5.5</td><td>Everything a caller or a person touches.</td></tr>
+<tr><td>referee</td><td>Claude Fable 5.2</td><td>The comparison, the verdict and the final check. Never fixes code.</td></tr></tbody></table></div></section>
+</main>
+<footer><a href="https://github.com/vnmoorthy/secondlight">Source</a><a href="https://github.com/vnmoorthy/secondlight/blob/main/FACTORY.md">How the factory works</a><a href="https://github.com/vnmoorthy/secondlight/blob/main/room.json">The full room log</a><span>Built for the Starfield Labs and BAND Dark Factory Hackathon. MIT licensed.</span></footer>
+<script>
+const c=document.getElementById('c'),b=document.getElementById('part'),g=c.getContext('webgl',{antialias:false,powerPreference:'low-power'});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let sep=0,goal=0,reach=still?1.3:0,raf=0,last=0;
+if(g){const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},p=g.createProgram();
+g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 r;uniform float s,e,t;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 u=gl_FragCoord.xy/r;u.y=1.-u.y;float f=1.-u.x;vec3 col=vec3(.018,.048,.055)*(1.25-.5*u.x);float edge=1./(1.+exp((u.x-e)*26.));
+for(int i=0;i<2;i++){float g=i==0?-1.:1.;vec3 k=i==0?vec3(.36,.90,.74):vec3(.60,.52,1.);
+float y=.5+g*(.045+.62*s)*pow(f,1.5)+g*.17*s*exp(-pow((u.x-.62)/.13,2.));float d=abs(u.y-y);
+float w=.0045+.055*pow(f,2.1);float a=exp(-pow(d/w,1.25))*(.30+.85*pow(f,.8));float b=exp(-d/(.03+.42*pow(f,1.25)))*(.10+.42*pow(f,1.3));
+col+=(a*(k*.45+vec3(.95,1.,.97)*.55)+b*k*.62)*edge;}
+col=1.-exp(-1.35*col);col+=(h(gl_FragCoord.xy+t)-.5)*.03;gl_FragColor=vec4(col,1.);}`));
+g.linkProgram(p);
+if(g.getProgramParameter(p,g.LINK_STATUS)){g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+const a=g.getAttribLocation(p,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);const U=n=>g.getUniformLocation(p,n),ur=U('r'),us=U('s'),ue=U('e');
+const size=()=>{const d=Math.min(devicePixelRatio,1.5);c.width=c.clientWidth*d;c.height=c.clientHeight*d;g.viewport(0,0,c.width,c.height)};
+const draw=()=>{g.uniform2f(ur,c.width,c.height);g.uniform1f(us,sep);g.uniform1f(ue,reach);g.drawArrays(g.TRIANGLES,0,3)};
+const tick=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;sep+=(goal-sep)*(still?1:1-Math.exp(-3.2*dt));reach=Math.min(1.3,reach+dt*.75);draw();raf=Math.abs(goal-sep)>.001||reach<1.3?requestAnimationFrame(tick):0};
+window.wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};addEventListener('resize',()=>{size();draw()});size();wake();}}
+b.onclick=()=>{goal=goal?0:.42;b.textContent=goal?'Let the spec settle it':'Make them disagree';window.wake&&wake()};
+</script></body></html>
