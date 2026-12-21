@@ -1,0 +1,24 @@
+{
+  "workspace": "/Users/moorthy/dark-factory",
+  "sessions": 4,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 90,
+      "cache_write": 172118,
+      "cache_read": 3708432,
+      "output": 58245,
+      "first": "2026-12-21T15:27:28.411Z",
+      "last": "2026-12-21T15:45:04.141Z",
+      "sessions": 2
+    },
+    "claude-fable-5-2": {
+      "input": 122,
+      "cache_write": 215558,
+      "cache_read": 5305028,
+      "output": 78424,
+      "first": "2026-12-21T15:25:22.784Z",
+      "last": "2026-12-21T16:27:11.479Z",
+      "sessions": 2
+    }
+  }
+}
