@@ -40,3 +40,10 @@ R3 /tokens body: token, day, exactly one of role (feed|scanner) or team_id; unkn
 R4 only requests with `day` face stale_time; equal day accepted.
 R5 unknown route 404; known token, call not allowed 403.
 R6 body-referenced state is checked at the state step, after stale_time.
+
+## Evidence at freeze (referee verdict 08:25, on builder 34c5758, referee c0f9d5e)
+- All rows except S2-2 and S11-2: referee `verify/stage-1/acceptance.py` PASSED on a clean clone of 34c5758 in Docker (`--cpus 2 --memory 3g`), including kill -9 and restart, export/import, 50-way races.
+- Contested rows (S1-2, S1-3, S1-4, S3-2, S3-3, S9-1, S11-1, S14-1): `verify/stage-1/diff_domain.py --n 20000 --seed 1`, builder == rival == referee reference. Builder's domain.py ships; rival's is the oracle.
+- S2-2: 50-in-flight burst under 1 s proven by catch 001 (failed e91485d, passes 34c5758, worst 0.110 s). Timing at the full §2 data volume NOT verified by the referee (builder's in-process numbers only).
+- S11-2: plan_better obeys rules 3+4 on 20,000 cases but its loss was never measured. Ruling: not shipped; the §14 policy ships.
+- Supplied harness: never produced a result (one run on e91485d aborted while building its runner image). OPEN.
